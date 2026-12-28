@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    {{ .Content }}
+  </div>
+</section>
+{{ with .Params.faq }}{{ partial "faq.html" (dict "key" . "page" $) }}{{ end }}
+{{ end }}

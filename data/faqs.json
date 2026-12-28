@@ -1,0 +1,82 @@
+{
+  "home": [
+    {
+      "q": "Where is Rental Properties, Inc. located?",
+      "a": "The main office of Rental Properties, Inc. is at 1176 T.J. Jackson Drive, Suite C, Falling Waters, WV 25419. Storage facilities are in Berkeley County, West Virginia, including Falling Waters, Hedgesville, and Martinsburg."
+    },
+    {
+      "q": "What is the phone number and email for Rental Properties, Inc.?",
+      "a": "Call (304) 274-5158 or email contact@rpistoragewv.com."
+    },
+    {
+      "q": "What are the office hours and facility access hours?",
+      "a": "Office hours are Monday to Friday, 9:00 a.m. to 5:00 p.m. The office is closed Saturday and Sunday. Facility access is 24/7/365 electronic access."
+    },
+    {
+      "q": "Which storage facilities does Rental Properties, Inc. list?",
+      "a": "Rental Properties, Inc. lists Spring Mills Storage, Spring Mills North, Stonecrest Self-Storage, RV/Boat Storage, and Eagle School Road Storage."
+    },
+    {
+      "q": "How do I pay my storage bill online?",
+      "a": "Pay online through the resident portal at https://panhandlebuilders.managebuilding.com/Resident/portal/login."
+    }
+  ],
+  "features": [
+    {
+      "q": "Do RPI storage facilities offer 24/7 access?",
+      "a": "Yes. Enjoy 24/7/365 access to your storage unit(s) with electronic access."
+    },
+    {
+      "q": "Are the facilities fenced, gated, and lighted?",
+      "a": "Our facilities were built with security in mind and are fenced and gated. All of our facilities are fully lighted for safety and security. Feel comfortable moving your possessions day or night."
+    },
+    {
+      "q": "Is outdoor storage available for boats, campers, or RVs?",
+      "a": "Have a boat, camper or RV to store? We have RV/Boat Storage in Spring Mills/Martinsburg."
+    },
+    {
+      "q": "Where are the storage facilities located?",
+      "a": "We have multiple locations through Berkeley County, West Virginia, including facilities in Hedgesville and Falling Waters."
+    }
+  ],
+  "guide": [
+    {
+      "q": "What storage tips does Rental Properties, Inc. publish?",
+      "a": "The Storage Guide links to three articles: Organizing Your Storage Unit: 7 Tips to Remember; Using Self Storage to Upgrade Your Spring Cleaning Routine; and One Trip Wonder: How to Efficiently Use a Moving Truck."
+    },
+    {
+      "q": "Can I use a storage unit during spring cleaning?",
+      "a": "Yes. Self storage can hold clutter, seasonal items, yard sale items, and big furniture so you can clean, refinish, or paint more thoroughly."
+    },
+    {
+      "q": "How should I organize a storage unit?",
+      "a": "Use closed containers, organize before unloading, fill boxes fully, pad fragile items, label everything, seal boxes correctly, and clean the unit before storing belongings."
+    },
+    {
+      "q": "Who do I contact with storage questions?",
+      "a": "Contact Rental Properties, Inc. at (304) 274-5158 or contact@rpistoragewv.com."
+    }
+  ],
+  "rentals": [
+    {
+      "q": "Does filling out the reservation form guarantee a storage unit?",
+      "a": "No. There are times our Storage facilities are at full capacity and filling out the form does not guarantee a storage unit. A member of our management team will be in touch as soon as possible regarding availability."
+    },
+    {
+      "q": "What fees apply when renting a unit?",
+      "a": "All units require a one-time administration fee of $10.00 to gain 24 hour access into the gate. Locks can be purchased at the rental office for $12.72. All rent is pro-rated upon move-in date."
+    },
+    {
+      "q": "Are leases month-to-month?",
+      "a": "Yes. We offer flexible month-to-month leases and online bill pay."
+    },
+    {
+      "q": "Where do I complete rental transactions?",
+      "a": "All transactions need to be completed online or at our Main Office located at 1176 T.J. Jackson Drive, Suite C, Falling Waters, WV 25419 during normal business hours: Monday to Friday, 9:00 a.m. to 5:00 p.m. Saturday and Sunday closed."
+    },
+    {
+      "q": "How can I reach the rental office?",
+      "a": "Call (304) 274-5158 or email contact@rpistoragewv.com. Pay bills online at https://panhandlebuilders.managebuilding.com/Resident/portal/login."
+    }
+  ]
+}

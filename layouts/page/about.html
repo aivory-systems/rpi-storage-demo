@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>About Us</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>ABOUT US</h2>
+      <p>Rental Properties, Inc. provides self-storage in Berkeley County, West Virginia. The main office is at 1176 T.J. Jackson Drive, Suite C, Falling Waters, WV 25419.</p>
+      <p>We offer a wide range of storage options with facilities located around Berkeley County. We have multiple locations through Berkeley County, West Virginia, including facilities in Hedgesville and Falling Waters.</p>
+      <p>We offer flexible month-to-month leases and online bill pay. Facility access is 24/7/365 electronic access. Office hours are Monday to Friday, 9:00 a.m. to 5:00 p.m. Saturday and Sunday closed.</p>
+      <p>Call <a href="{{ .Site.Params.phoneHref | safeURL }}">{{ .Site.Params.phone }}</a> or email <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>.</p>
+      <h2>Facilities</h2>
+      <ul>
+        {{ range .Site.Data.facilities }}
+        <li><a href="{{ .url }}">{{ .name }}</a>, {{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</li>
+        {{ end }}
+      </ul>
+      <p><a href="/facility-features/">Facility Features</a> | <a href="/storage-rentals/">Storage Rentals</a> | <a href="/contact/">Contact</a></p>
+    </div>
+    <div>
+      {{ partial "picture.html" (dict "base" "spring-mills-north" "alt" "Storage units at an RPI facility in Berkeley County, WV" "loading" "lazy" "width" 1200 "height" 800) }}
+    </div>
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap">
+    <h2>Towns served</h2>
+    {{ partial "town-links.html" . }}
+  </div>
+</section>
+{{ end }}

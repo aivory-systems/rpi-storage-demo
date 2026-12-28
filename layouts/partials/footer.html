@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="/images/logo-footer.png" width="150" height="112" alt="RPI Storage" loading="lazy">
+      <p>Rental Properties, Inc.<br>
+      {{ .Site.Params.office }}<br>
+      <a href="{{ .Site.Params.phoneHref | safeURL }}">{{ .Site.Params.phone }}</a><br>
+      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+      <p>Office hours: Monday to Friday, 9:00 a.m. to 5:00 p.m. Saturday and Sunday closed. Facility access: 24/7/365 electronic access.</p>
+      <p><a class="btn btn-yellow" href="{{ .Site.Params.payBill }}">Pay Bill</a></p>
+    </div>
+    <div>
+      <h2>Facilities</h2>
+      <ul>
+        {{ range .Site.Data.facilities }}
+        <li><a href="{{ .url }}">{{ .name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>Towns served</h2>
+      <ul>
+        <li><a href="/self-storage-in-martinsburg-wv/">Martinsburg</a></li>
+        <li><a href="/self-storage-in-falling-waters-wv/">Falling Waters</a></li>
+        <li><a href="/self-storage-in-spring-mills-wv/">Spring Mills</a></li>
+        <li><a href="/self-storage-in-hedgesville-wv/">Hedgesville</a></li>
+        <li><a href="/self-storage-in-shepherdstown-wv/">Shepherdstown</a></li>
+        <li><a href="/self-storage-in-inwood-wv/">Inwood</a></li>
+        <li><a href="/self-storage-in-harpers-ferry-wv/">Harpers Ferry</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/facility-features/">Facility Features</a></li>
+        <li><a href="/storage-guide/">Storage Guide</a></li>
+        <li><a href="/storage-rentals/">Storage Rentals</a></li>
+        <li><a href="/about-us/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/2018/04/12/organizing-storage-unit/">Organizing Your Storage Unit</a></li>
+        <li><a href="/2018/04/12/how-to-use-self-storage-to-upgrade-your-spring-cleaning-routine/">Spring Cleaning Routine</a></li>
+        <li><a href="/2018/04/09/one-trip-wonder-how-to-efficiently-use-a-moving-truck/">Moving Truck Tips</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2022 Rental Properties, Inc. | All Rights Reserved | Website by <a href="https://www.localsight.net">Local Sight</a>.</p>
+  </div>
+</footer>
