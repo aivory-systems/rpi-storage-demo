@@ -1,0 +1,29 @@
+{{ $title := .Title }}
+{{ if .IsHome }}
+  {{ $title = .Params.seoTitle | default "Rental Properties, Inc. | Self-Storage in Berkeley County, WV" }}
+{{ else }}
+  {{ $title = printf "%s | Rental Properties, Inc." (.Params.seoTitle | default .Title) }}
+{{ end }}
+{{ $desc := .Params.description | default .Site.Params.description }}
+{{ $canon := .Permalink }}
+{{ $og := .Params.ogImage | default "/images/hero.jpg" }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ $canon }}">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="{{ if eq .Type "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $canon }}">
+<meta property="og:image" content="{{ printf "%s%s" (strings.TrimRight "/" .Site.BaseURL) $og }}">
+<meta property="og:site_name" content="Rental Properties, Inc.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ printf "%s%s" (strings.TrimRight "/" .Site.BaseURL) $og }}">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">

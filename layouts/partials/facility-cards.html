@@ -1,0 +1,15 @@
+<div class="card-grid">
+  {{ range .Site.Data.facilities }}
+  <article class="card">
+    <a href="{{ .url }}">
+      {{ partial "picture.html" (dict "base" .image "alt" .imageAlt "loading" "lazy" "width" 800 "height" 533) }}
+    </a>
+    <div class="card-body">
+      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+      <p class="meta">{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
+      <p>{{ .summary }}</p>
+      <p><a href="{{ .url }}">Read more</a></p>
+    </div>
+  </article>
+  {{ end }}
+</div>

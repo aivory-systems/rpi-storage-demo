@@ -1,0 +1,8 @@
+<div class="form-note">
+  <p>This form opens your email app with a message to <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>. If the form does not send, email or call the office directly.</p>
+  <p>
+    Phone: <a href="{{ .Site.Params.phoneHref | safeURL }}">{{ .Site.Params.phone }}</a><br>
+    Email: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a><br>
+    Pay Bill: <a href="{{ .Site.Params.payBill }}">{{ .Site.Params.payBill }}</a>
+  </p>
+</div>

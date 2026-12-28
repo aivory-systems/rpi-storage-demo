@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $f := index .Site.Data.facilities .Params.facilityIndex }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p>{{ $f.street }}, {{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <p>All transactions need to be completed online or at our Main Office located at <strong>1176 T.J. Jackson Drive, Suite C Falling Waters, WV 25419</strong> during normal business hours: <strong>Monday to Friday: 9:00 a.m. to 5:00 p.m. | Saturday and Sunday: CLOSED.</strong></p>
+    <p><strong>Each unit requires a one-time fee of $10.00 to gain 24-hour access into the facility. All rent is pro-rated upon move-in date.</strong></p>
+    {{ .Content }}
+  </div>
+</section>
+{{ with .Params.gallery }}
+<section class="section section-wash">
+  <div class="wrap">
+    <h2>Unit sizes</h2>
+    <div class="gallery">
+      {{ range . }}
+      <figure>
+        {{ partial "picture.html" (dict "base" .image "alt" .alt "loading" "lazy" "width" 1200 "height" 800) }}
+        <figcaption>{{ .label }}</figcaption>
+      </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+<section class="section">
+  <div class="wrap">
+    <h2>Facility features</h2>
+    <div class="feature-grid">
+      {{ range .Params.features }}
+      <div class="feature">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap split">
+    <div>
+      {{ with .Params.detailImage }}
+        {{ partial "picture.html" (dict "base" . "alt" $f.imageAlt "loading" "lazy" "width" 1200 "height" 800) }}
+      {{ else }}
+        {{ partial "picture.html" (dict "base" $f.image "alt" $f.imageAlt "loading" "lazy" "width" 1200 "height" 800) }}
+      {{ end }}
+    </div>
+    <div>
+      <h2>{{ .Params.priceHeading | default $f.name }}</h2>
+      <p>{{ $f.street }}<br>{{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
+      <p>Phone: <a href="{{ $.Site.Params.phoneHref | safeURL }}">{{ $.Site.Params.phone }}</a><br>
+      Email: <a href="mailto:{{ $.Site.Params.email }}">{{ $.Site.Params.email }}</a></p>
+      <h3>{{ .Params.sizesLabel | default "Sizes Available" }}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Unit size</th><th>Price</th></tr></thead>
+          <tbody>
+            {{ range $f.units }}
+            <tr><td>{{ .size }}</td><td>${{ .price }}</td></tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+      {{ with .Params.priceNote }}<p>{{ . }}</p>{{ end }}
+      <p><a class="btn btn-blue" href="/storage-rentals/">Storage Rentals</a> <a class="btn btn-yellow" href="{{ $.Site.Params.payBill }}">Pay Bill</a></p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Other facilities</h2>
+    {{ partial "facility-cards.html" . }}
+    <h2>Nearby towns</h2>
+    {{ partial "town-links.html" . }}
+  </div>
+</section>
+{{ end }}

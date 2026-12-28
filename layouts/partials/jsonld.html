@@ -1,0 +1,84 @@
+{{ $base := strings.TrimRight "/" .Site.BaseURL }}
+{{ $biz := .Site.Data.business }}
+{{ $orgId := printf "%s/#organization" $base }}
+{{ $area := slice }}
+{{ range $biz.areaServed }}
+  {{ if strings.HasPrefix . "Berkeley County" }}
+    {{ $area = $area | append (dict "@type" "AdministrativeArea" "name" .) }}
+  {{ else }}
+    {{ $area = $area | append (dict "@type" "City" "name" .) }}
+  {{ end }}
+{{ end }}
+{{ $graph := slice }}
+{{ $org := dict
+  "@type" (slice "Organization" "SelfStorage")
+  "@id" $orgId
+  "name" $biz.name
+  "legalName" $biz.legalName
+  "url" (printf "%s/" $base)
+  "telephone" $biz.phone
+  "email" $biz.email
+  "image" (printf "%s/images/logo.png" $base)
+  "logo" (printf "%s/images/logo.png" $base)
+  "address" (dict "@type" "PostalAddress" "streetAddress" $biz.street "addressLocality" $biz.city "addressRegion" $biz.region "postalCode" $biz.postal "addressCountry" $biz.country)
+  "areaServed" $area
+  "openingHoursSpecification" (slice (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday") "opens" "09:00" "closes" "17:00"))
+  "description" "Self-storage company in Berkeley County, West Virginia. Office hours Monday to Friday 9:00 a.m. to 5:00 p.m.; Saturday and Sunday closed. Facility access: 24/7/365 electronic access."
+}}
+{{ $graph = $graph | append $org }}
+{{ range .Site.Data.facilities }}
+  {{ $fid := printf "%s%s#facility" $base .url }}
+  {{ $offers := slice }}
+  {{ range .units }}
+    {{ $offers = $offers | append (dict "@type" "Offer" "price" .price "priceCurrency" "USD" "availability" "https://schema.org/InStock" "itemOffered" (dict "@type" "Product" "name" (printf "%s storage unit" .size))) }}
+  {{ end }}
+  {{ $fac := dict
+    "@type" "SelfStorage"
+    "@id" $fid
+    "name" .name
+    "url" (printf "%s%s" $base .url)
+    "telephone" $biz.phone
+    "email" $biz.email
+    "image" (printf "%s/images/%s.jpg" $base .image)
+    "parentOrganization" (dict "@id" $orgId)
+    "address" (dict "@type" "PostalAddress" "streetAddress" .street "addressLocality" .city "addressRegion" .region "postalCode" .postal "addressCountry" "US")
+    "areaServed" $area
+    "openingHoursSpecification" (slice (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday") "opens" "00:00" "closes" "23:59"))
+    "description" (printf "%s, %s, %s %s. %s. Facility access: 24/7/365 electronic access. Office hours: Monday to Friday 9:00 a.m. to 5:00 p.m.; Saturday and Sunday closed." .street .city .region .postal .capacity)
+    "makesOffer" $offers
+  }}
+  {{ $graph = $graph | append $fac }}
+{{ end }}
+{{ if not .IsHome }}
+  {{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" (printf "%s/" $base)) }}
+  {{ if eq .Type "posts" }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" (printf "%s/blog/" $base)) }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}
+  {{ else }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+  {{ end }}
+  {{ $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $crumbs) }}
+{{ end }}
+{{ if eq .Type "posts" }}
+  {{ $graph = $graph | append (dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" .Permalink)
+    "headline" .Title
+    "datePublished" (.Date.Format "2006-01-02")
+    "dateModified" (.Date.Format "2006-01-02")
+    "author" (dict "@type" "Organization" "name" "Rental Properties, Inc." "@id" $orgId)
+    "publisher" (dict "@id" $orgId)
+    "mainEntityOfPage" .Permalink
+    "image" (printf "%s%s" $base (.Params.ogImage | default "/images/hero.jpg"))
+    "description" .Description
+  ) }}
+{{ end }}
+{{ with .Params.faq }}
+  {{ $items := index $.Site.Data.faqs . }}
+  {{ $entities := slice }}
+  {{ range $items }}
+    {{ $entities = $entities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+  {{ end }}
+  {{ $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $.Permalink) "mainEntity" $entities) }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
