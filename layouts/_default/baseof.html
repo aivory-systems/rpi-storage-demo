@@ -12,5 +12,6 @@
   {{ partial "footer.html" . }}
   {{ partial "jsonld.html" . }}
   <script src="/js/forms.js" defer></script>
+  {{ block "scripts" . }}{{ end }}
 </body>
 </html>

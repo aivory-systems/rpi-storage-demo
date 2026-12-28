@@ -42,6 +42,7 @@
     "image" (printf "%s/images/%s.jpg" $base .image)
     "parentOrganization" (dict "@id" $orgId)
     "address" (dict "@type" "PostalAddress" "streetAddress" .street "addressLocality" .city "addressRegion" .region "postalCode" .postal "addressCountry" "US")
+    "geo" (dict "@type" "GeoCoordinates" "latitude" .lat "longitude" .lng)
     "areaServed" $area
     "openingHoursSpecification" (slice (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday") "opens" "00:00" "closes" "23:59"))
     "description" (printf "%s, %s, %s %s. %s. Facility access: 24/7/365 electronic access. Office hours: Monday to Friday 9:00 a.m. to 5:00 p.m.; Saturday and Sunday closed." .street .city .region .postal .capacity)

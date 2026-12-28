@@ -7,7 +7,7 @@
 </section>
 <section class="section">
   <div class="wrap">
-    <iframe class="map-frame" title="Map of Rental Properties, Inc. storage locations" src="https://www.google.com/maps/d/embed?mid=1WabTX1-nF4xdlB6xSANNEydh1oQXot-v" loading="lazy"></iframe>
+    <div id="contact-map" class="contact-map" role="region" aria-label="Map of Rental Properties, Inc. storage locations"></div>
   </div>
 </section>
 <section class="section section-wash">
@@ -31,4 +31,10 @@
     </div>
   </div>
 </section>
+<div id="facility-data" hidden>{{ .Site.Data.facilities | jsonify | safeHTML }}</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/js/contact-map.js" defer></script>
 {{ end }}

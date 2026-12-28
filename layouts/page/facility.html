@@ -1,17 +1,58 @@
 {{ define "main" }}
 {{ $f := index .Site.Data.facilities .Params.facilityIndex }}
+{{ $min := 0.0 }}
+{{ range $i, $u := $f.units }}
+  {{ $p := float $u.price }}
+  {{ if or (eq $i 0) (lt $p $min) }}{{ $min = $p }}{{ end }}
+{{ end }}
 <section class="page-hero">
   <div class="wrap">
     {{ partial "breadcrumbs.html" . }}
     <h1>{{ .Title }}</h1>
     <p>{{ $f.street }}, {{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
+    <p class="price-from">From ${{ printf "%.2f" $min }}/mo</p>
   </div>
 </section>
 <section class="section">
-  <div class="wrap prose">
-    <p>All transactions need to be completed online or at our Main Office located at <strong>1176 T.J. Jackson Drive, Suite C Falling Waters, WV 25419</strong> during normal business hours: <strong>Monday to Friday: 9:00 a.m. to 5:00 p.m. | Saturday and Sunday: CLOSED.</strong></p>
-    <p><strong>Each unit requires a one-time fee of $10.00 to gain 24-hour access into the facility. All rent is pro-rated upon move-in date.</strong></p>
-    {{ .Content }}
+  <div class="wrap facility-layout">
+    <div>
+      {{ partial "picture.html" (dict "base" $f.image "alt" $f.imageAlt "loading" "eager" "width" 1200 "height" 750) }}
+      <div class="prose">
+        <p>All transactions need to be completed online or at our Main Office located at <strong>1176 T.J. Jackson Drive, Suite C Falling Waters, WV 25419</strong> during normal business hours: <strong>Monday to Friday: 9:00 a.m. to 5:00 p.m. | Saturday and Sunday: CLOSED.</strong></p>
+        <p><strong>Each unit requires a one-time fee of $10.00 to gain 24-hour access into the facility. All rent is pro-rated upon move-in date.</strong></p>
+        {{ .Content }}
+      </div>
+    </div>
+    <aside class="facility-aside">
+      <h2>{{ .Params.priceHeading | default $f.name }}</h2>
+      <p>{{ $f.street }}<br>{{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
+      <p>Phone: <a href="{{ $.Site.Params.phoneHref | safeURL }}">{{ $.Site.Params.phone }}</a><br>
+      Email: <a href="mailto:{{ $.Site.Params.email }}">{{ $.Site.Params.email }}</a></p>
+      <h3>{{ .Params.sizesLabel | default "Sizes Available" }}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Unit size</th><th>Price</th></tr></thead>
+          <tbody>
+            {{ range $f.units }}
+            <tr><td>{{ .size }}</td><td>${{ .price }}</td></tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+      {{ with .Params.priceNote }}<p>{{ . }}</p>{{ end }}
+      <p class="card-actions">
+        <a class="btn btn-primary" href="/storage-rentals/">View facility &amp; reserve</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $f.street | urlquery }},%20{{ $f.city | urlquery }},%20{{ $f.region }}%20{{ $f.postal }}" rel="noopener">Directions</a>
+        <a class="btn btn-ghost" href="{{ $.Site.Params.payBill }}">Pay Online</a>
+      </p>
+      <div id="facility-map" class="facility-map"
+        data-lat="{{ $f.lat }}"
+        data-lng="{{ $f.lng }}"
+        data-name="{{ $f.name }}"
+        data-price="{{ printf "%.2f" $min }}"
+        role="region"
+        aria-label="Map of {{ $f.name }}"></div>
+    </aside>
   </div>
 </section>
 {{ with .Params.gallery }}
@@ -43,36 +84,6 @@
   </div>
 </section>
 <section class="section section-wash">
-  <div class="wrap split">
-    <div>
-      {{ with .Params.detailImage }}
-        {{ partial "picture.html" (dict "base" . "alt" $f.imageAlt "loading" "lazy" "width" 1200 "height" 800) }}
-      {{ else }}
-        {{ partial "picture.html" (dict "base" $f.image "alt" $f.imageAlt "loading" "lazy" "width" 1200 "height" 800) }}
-      {{ end }}
-    </div>
-    <div>
-      <h2>{{ .Params.priceHeading | default $f.name }}</h2>
-      <p>{{ $f.street }}<br>{{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
-      <p>Phone: <a href="{{ $.Site.Params.phoneHref | safeURL }}">{{ $.Site.Params.phone }}</a><br>
-      Email: <a href="mailto:{{ $.Site.Params.email }}">{{ $.Site.Params.email }}</a></p>
-      <h3>{{ .Params.sizesLabel | default "Sizes Available" }}</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Unit size</th><th>Price</th></tr></thead>
-          <tbody>
-            {{ range $f.units }}
-            <tr><td>{{ .size }}</td><td>${{ .price }}</td></tr>
-            {{ end }}
-          </tbody>
-        </table>
-      </div>
-      {{ with .Params.priceNote }}<p>{{ . }}</p>{{ end }}
-      <p><a class="btn btn-blue" href="/storage-rentals/">Storage Rentals</a> <a class="btn btn-yellow" href="{{ $.Site.Params.payBill }}">Pay Bill</a></p>
-    </div>
-  </div>
-</section>
-<section class="section">
   <div class="wrap">
     <h2>Other facilities</h2>
     {{ partial "facility-cards.html" . }}
@@ -80,4 +91,9 @@
     {{ partial "town-links.html" . }}
   </div>
 </section>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/js/facility-map.js" defer></script>
 {{ end }}

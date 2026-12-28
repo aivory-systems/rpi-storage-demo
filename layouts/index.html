@@ -1,76 +1,178 @@
 {{ define "main" }}
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker">Rental Properties, Inc.</p>
-      <h1>Self-Storage in Berkeley County, WV</h1>
-      <p class="lead">FOR ALL YOUR STORAGE NEEDS</p>
-      <p>We offer a wide range of storage options with four facilities located around Berkeley County.</p>
-      <div class="actions">
-        <a class="btn btn-blue" href="/storage-rentals/">Storage Rentals</a>
-        <a class="btn btn-ghost" href="/facility-features/">Learn More</a>
+  <div class="wrap">
+    <h1>Self storage &amp; RV parking in Falling Waters and Martinsburg</h1>
+    <p class="lead">Month-to-month leases. 24/7 gated access. Five local Berkeley County facilities.</p>
+    <div class="search-panel" id="search-panel">
+      <p class="filter-label" id="category-label">What are you storing?</p>
+      <div class="filter-tabs" role="tablist" aria-labelledby="category-label">
+        <button type="button" class="filter-tab is-active" data-category="all" aria-pressed="true">All Storage</button>
+        <button type="button" class="filter-tab" data-category="self" aria-pressed="false">Self Storage Units</button>
+        <button type="button" class="filter-tab" data-category="rv" aria-pressed="false">RV &amp; Boat Parking</button>
+        <button type="button" class="filter-tab" data-category="driveup" aria-pressed="false">Drive-Up Units</button>
       </div>
-    </div>
-    <div class="hero-photo">
-      {{ partial "picture.html" (dict "base" "hero" "alt" "Moving boxes prepared for self-storage" "loading" "eager" "width" 1800 "height" 1200) }}
+      <div class="filter-row">
+        <label>Area
+          <select id="filter-area">
+            <option value="all">All Locations (5)</option>
+            <option value="falling-waters">Falling Waters / Spring Mills</option>
+            <option value="martinsburg">Martinsburg</option>
+          </select>
+        </label>
+        <label>Size
+          <select id="filter-size">
+            <option value="any">Any Size</option>
+            <option value="small">Small (5x5 - 5x10)</option>
+            <option value="medium">Medium (10x10 - 10x15)</option>
+            <option value="large">Large (10x20 - 10x30)</option>
+            <option value="rv">RV / Boat / Outdoor</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="filter-sort">
+            <option value="price">Lowest Price</option>
+            <option value="name">Name (A-Z)</option>
+          </select>
+        </label>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="marketplace" id="locations">
+  <div class="wrap">
+    <div class="market-toolbar">
+      <p id="result-count">5 facilities</p>
+      <div class="view-toggle" role="group" aria-label="List or map view">
+        <button type="button" class="filter-tab is-active" id="view-list" aria-pressed="true">List View</button>
+        <button type="button" class="filter-tab" id="view-map" aria-pressed="false">Map View</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="reset-map">Show all 5 locations</button>
+    </div>
+    <div class="split-market is-list" id="split-market">
+      <div class="facility-list" id="facility-list">
+        {{ range .Site.Data.facilities }}
+        {{ $min := 0.0 }}
+        {{ range $i, $u := .units }}
+          {{ $p := float $u.price }}
+          {{ if or (eq $i 0) (lt $p $min) }}{{ $min = $p }}{{ end }}
+        {{ end }}
+        {{ $featureLine := printf "Drive-up units · 24/7 gated access · %s" .city }}
+        {{ if .rvBoat }}{{ $featureLine = printf "Outdoor RV and boat parking · 24/7 gated access · %s" .city }}{{ end }}
+        <article class="facility-card"
+          id="card-{{ .id }}"
+          data-id="{{ .id }}"
+          data-name="{{ .name }}"
+          data-area="{{ .area }}"
+          data-driveup="{{ .driveUp }}"
+          data-self="{{ .selfStorage }}"
+          data-rv="{{ .rvBoat }}"
+          data-min="{{ printf "%.2f" $min }}"
+          data-lat="{{ .lat }}"
+          data-lng="{{ .lng }}">
+          <a class="facility-photo" href="{{ .url }}">
+            {{ partial "picture.html" (dict "base" .image "alt" .imageAlt "loading" "lazy" "width" 800 "height" 500) }}
+          </a>
+          <div class="facility-body">
+            <div class="facility-top">
+              <h2><a href="{{ .url }}">{{ .name }}</a></h2>
+              <p class="price-from">From ${{ printf "%.2f" $min }}/mo</p>
+            </div>
+            <p class="meta">{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
+            <p class="feature-line">{{ $featureLine }}</p>
+            <ul class="unit-rows" data-units>
+              {{ range .units }}
+              <li data-bucket="{{ .bucket }}" data-price="{{ .price }}"><span>{{ .size }}</span><strong>${{ .price }}/mo</strong></li>
+              {{ end }}
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="{{ .url }}">View facility &amp; reserve</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ .street | urlquery }},%20{{ .city | urlquery }},%20{{ .region }}%20{{ .postal }}" rel="noopener">Directions</a>
+            </div>
+          </div>
+        </article>
+        {{ end }}
+        <p class="empty-state" id="empty-state" hidden>No facilities match those filters. Try All Storage or Any Size.</p>
+      </div>
+      <div class="map-pane">
+        <div id="market-map" class="market-map" role="region" aria-label="Map of RPI Storage facilities"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="unit-sizes">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">RENTAL PROPERTIES, INC.</p>
-      <h2>Storage facilities</h2>
+      <h2>Quick size guide</h2>
+      <p>Published RPI unit sizes and monthly rates. Choose a size to filter the list and map.</p>
     </div>
-    {{ partial "facility-cards.html" . }}
+    <div class="size-grid">
+      {{ range .Site.Data.sizes }}
+      <article class="size-card">
+        {{ partial "picture.html" (dict "base" .image "alt" .imageAlt "loading" "lazy" "width" 640 "height" 400) }}
+        <div class="size-body">
+          <h3>{{ .label }}</h3>
+          <p class="meta">{{ .sqft }} sq ft · From ${{ .fromPrice }}/mo</p>
+          <p>{{ .note }}</p>
+          <button type="button" class="btn btn-ghost" data-size-filter="{{ .bucket }}">Show {{ .label }}</button>
+        </div>
+      </article>
+      {{ end }}
+    </div>
   </div>
 </section>
 
 <section class="section section-wash">
   <div class="wrap">
-    <div class="feature-grid">
-      <div class="feature">
-        <h3>Convenient Locations</h3>
-        <p>We have multiple locations through Berkeley County, West Virginia, including facilities in Hedgesville and Falling Waters.</p>
-      </div>
-      <div class="feature">
-        <h3>Fully Secure Facilities</h3>
-        <p>Our facilities offers top of the line security features for your storage needs, including fences, gates, and 24-hour surveillance.</p>
-      </div>
-      <div class="feature">
-        <h3>Outside Storage</h3>
-        <p>Have a boat, camper or RV to store? Ask if we have outdoor storage available.</p>
-      </div>
-      <div class="feature">
-        <h3>Competitive Pricing</h3>
-        <p>Self-storage shouldn't break the bank. We offer competitive pricing for all our available storage units, both big and small.</p>
-      </div>
+    <div class="section-head">
+      <h2>How renting with RPI works</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <h3>Pick your location and size</h3>
+        <p>Compare the five Berkeley County facilities, published unit sizes, and monthly rates on this page.</p>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <h3>Call (304) 274-5158 or visit the office</h3>
+        <p>Call <a href="{{ .Site.Params.phoneHref | safeURL }}">(304) 274-5158</a> or visit 1176 T.J. Jackson Drive, Suite C, Falling Waters, WV 25419. Office hours are Monday to Friday, 9:00 a.m. to 5:00 p.m. Saturday and Sunday closed.</p>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <h3>Move in with 24/7 gate access</h3>
+        <p>Facility access is 24/7/365 electronic access after you complete the rental.</p>
+      </li>
+    </ol>
+    <div class="terms">
+      <h3>Published rental terms</h3>
+      <ul>
+        <li>One-time administration fee of $10.00 to gain 24 hour access into the gate.</li>
+        <li>All rent is prorated upon move-in date.</li>
+        <li>Flexible month-to-month leases and online bill pay.</li>
+        <li>Locks can be purchased at the rental office for $12.72.</li>
+        <li>Filling out the reservation form does not guarantee a storage unit. Facilities may be at full capacity.</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/storage-rentals/">Reserve a unit</a></p>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap split">
-    <div>
-      <h2>STORAGE TIPS &amp; TRICKS</h2>
-      <p>Make the most out of your storage experience.</p>
-      {{ partial "blog-cards.html" . }}
-    </div>
-    <div>
-      {{ partial "picture.html" (dict "base" "storage-boxes" "alt" "Stacked storage boxes" "loading" "lazy" "width" 883 "height" 1024) }}
-    </div>
-  </div>
-</section>
-
-<section class="section section-wash">
   <div class="wrap">
     <h2>Towns we serve</h2>
     <p>Self-storage for Martinsburg, Falling Waters, Spring Mills, Hedgesville, Shepherdstown, Inwood, and Harpers Ferry.</p>
     {{ partial "town-links.html" . }}
-    <p>We offer flexible month-to-month leases and online bill pay. <a href="/storage-rentals/">Storage Rentals</a></p>
   </div>
 </section>
 
 {{ partial "faq.html" (dict "key" "home" "page" .) }}
+
+<div id="facility-data" hidden>{{ .Site.Data.facilities | jsonify | safeHTML }}</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/js/marketplace.js" defer></script>
 {{ end }}
