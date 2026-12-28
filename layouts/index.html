@@ -76,7 +76,7 @@
           <div class="facility-body">
             <div class="facility-top">
               <h2><a href="{{ .url }}">{{ .name }}</a></h2>
-              <p class="price-from">From ${{ printf "%.2f" $min }}/mo</p>
+              <p class="price-from">From ${{ printf "%.0f" $min }}/mo</p>
             </div>
             <p class="meta">{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
             <p class="feature-line">{{ $featureLine }}</p>

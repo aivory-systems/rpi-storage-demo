@@ -10,7 +10,7 @@
     {{ partial "breadcrumbs.html" . }}
     <h1>{{ .Title }}</h1>
     <p>{{ $f.street }}, {{ $f.city }}, {{ $f.region }} {{ $f.postal }}</p>
-    <p class="price-from">From ${{ printf "%.2f" $min }}/mo</p>
+    <p class="price-from">From ${{ printf "%.0f" $min }}/mo</p>
   </div>
 </section>
 <section class="section">

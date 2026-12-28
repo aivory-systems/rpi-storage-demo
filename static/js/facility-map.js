@@ -5,28 +5,18 @@
   var lng = Number(el.getAttribute("data-lng"));
   var name = el.getAttribute("data-name") || "Facility";
   var price = el.getAttribute("data-price") || "";
+  var amount = Number(price);
+  var pinPrice = amount % 1 === 0 ? String(Math.round(amount)) : amount.toFixed(2);
   var map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 15);
-  var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: "abcd",
-    maxZoom: 20
-  });
-  var fallbackTried = false;
-  tiles.on("tileerror", function () {
-    if (fallbackTried) return;
-    fallbackTried = true;
-    map.removeLayer(tiles);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19
-    }).addTo(map);
-  });
-  tiles.addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 19
+  }).addTo(map);
   var icon = L.divIcon({
     className: "price-pin",
-    html: '<span class="price-marker is-active">From $' + price + "/mo</span>",
-    iconSize: [118, 30],
-    iconAnchor: [59, 30]
+    html: '<span class="price-marker is-active">$' + pinPrice + "/mo</span>",
+    iconSize: [68, 26],
+    iconAnchor: [34, 26]
   });
   L.marker([lat, lng], { icon: icon, title: name }).addTo(map).bindPopup(name);
 })();

@@ -12,7 +12,7 @@
     <div class="card-body">
       <h3><a href="{{ .url }}">{{ .name }}</a></h3>
       <p class="meta">{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
-      <p class="price-from">From ${{ printf "%.2f" $min }}/mo</p>
+      <p class="price-from">From ${{ printf "%.0f" $min }}/mo</p>
       <ul class="unit-rows">
         {{ range .units }}
         <li><span>{{ .size }}</span><strong>${{ .price }}</strong></li>

@@ -15,10 +15,14 @@
   var map;
   var markers = {};
   var tileLayer;
-  var fallbackTried = false;
+
+  function compactMoney(value) {
+    var amount = Number(value);
+    return amount % 1 === 0 ? String(Math.round(amount)) : amount.toFixed(2);
+  }
 
   function money(value) {
-    return Number(value).toFixed(2);
+    return compactMoney(value);
   }
 
   function minPrice(facility, sizeFilter) {
@@ -83,10 +87,10 @@
     var nudge = markerNudge[facility.id] || { x: 0, y: 0 };
     return L.divIcon({
       className: "price-pin",
-      html: '<span class="' + cls + '" style="transform:translate(' + nudge.x + "px," + nudge.y + 'px)">From $' + money(price) + "/mo</span>",
-      iconSize: [124, 30],
-      iconAnchor: [62, 30],
-      popupAnchor: [0, -28]
+      html: '<span class="' + cls + '" style="transform:translate(' + nudge.x + "px," + nudge.y + 'px)">$' + compactMoney(price) + "/mo</span>",
+      iconSize: [68, 26],
+      iconAnchor: [34, 26],
+      popupAnchor: [0, -24]
     });
   }
 
@@ -100,7 +104,7 @@
       var guard = 0;
       while (guard < 8) {
         var hit = placed.some(function (other) {
-          return Math.abs(point.x + nudge.x - other.x) < 118 && Math.abs(point.y + nudge.y - other.y) < 32;
+          return Math.abs(point.x + nudge.x - other.x) < 72 && Math.abs(point.y + nudge.y - other.y) < 28;
         });
         if (!hit) break;
         nudge.y -= 34;
@@ -170,7 +174,7 @@
       var facility = facilities.filter(function (item) { return item.id === id; })[0];
       if (priceEl && facility) {
         var price = minPrice(facility, size);
-        if (price !== null) priceEl.textContent = "From $" + money(price) + "/mo";
+        if (price !== null) priceEl.textContent = "From $" + compactMoney(price) + "/mo";
       }
     });
     list.forEach(function (facility) {
@@ -215,19 +219,9 @@
   }
 
   function addTiles() {
-    tileLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 20
-    });
-    tileLayer.on("tileerror", function () {
-      if (fallbackTried) return;
-      fallbackTried = true;
-      map.removeLayer(tileLayer);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19
-      }).addTo(map);
+    tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      maxZoom: 19
     });
     tileLayer.addTo(map);
   }
