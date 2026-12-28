@@ -1,0 +1,68 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <p>Self-storage simplifies life because it provides extra, secure space for short term or long term needs. If you've ever been through a major life change, you're familiar with the life-easing effects of self-storage. Even when nothing special is happening in your life, <a href="/">flexible self-storage options</a> fill common, everyday needs.</p>
+    <h2>Self-Storage in {{ .Params.town }}, WV</h2>
+    <p>As human beings, we tend to accumulate stuff. Some do it intentionally (collectors), but to most of us, it just happens. Sometimes your belongings or keepsakes outgrow your spare room, closets or garage. Maybe you want to turn that spare room into a guest room. That doesn't mean you have to part with items you value. Turn to affordable self-storage here in Berkeley County.</p>
+    <p>Businesses benefit from self-storage too. Your business may grow quickly and outgrow the available space (or it may operate seasonally), requiring a custom storage solution. Maybe you just want to keep excess inventory safely off-site. Count on your trusty self-storage company. Bottom line: whenever you have more <em>stuff</em> than you have <em>space</em>, self-storage comes to the rescue.</p>
+    <h2>Self-Storage During Life Transitions</h2>
+    <p><em>Self-storage can be a lifeline when you're going through life changes. Self-storage helps when you:</em></p>
+    <ul>
+      <li><strong>Get a job transfer:</strong> You may have to relocate quickly, and finding a new apartment or permanent home may take time. That's when you turn to self-storage.</li>
+      <li><strong>Move long distance for college:</strong> You may bring more stuff than will fit in your dorm room or your roommate-filled, student apartment.</li>
+      <li><strong>Sell your house:</strong> Timing rarely works out right when you sell one home and (weeks or months later) find another. Then there's remodeling. Store and protect furniture in your storage unit temporarily.</li>
+      <li><strong>Get married and combine households:</strong> Store things your spouse doesn't love, but you don't want to part with.</li>
+      <li><strong>Get a roommate:</strong> Need to clear out a room for a guest or renter? Shift excess items to self-storage.</li>
+      <li><strong>Get divorced:</strong> You have enough to worry about. Your belongings will be safe and secure in self-storage until you're ready to retrieve them.</li>
+      <li><strong>Retire and downsize:</strong> If your next living space is smaller, self-storage means you don't have to quickly sell or donate the excess.</li>
+      <li><strong>Recover from a natural disaster:</strong> You can rely on your local self-storage company to keep salvaged furniture and personal treasures safe until you rebuild.</li>
+      <li><strong>Start a new business:</strong> Many people start a new business out of their home, or their garage. When you just get started in business, or when your business suddenly grows, you may need more space, fast. The cost of leased office space (or warehouse space) is often prohibitive and can take time to locate. Renting a storage unit in Berkeley County is the perfect solution for business owners.</li>
+    </ul>
+    <h2>Everyday Self-Storage: Flexibility for Business and Personal Needs</h2>
+    <p><em>Use self-storage anytime you:</em></p>
+    <ul>
+      <li>Just have "too much stuff" to keep at home or office</li>
+      <li>Collect items you don't have room to display in your home</li>
+      <li>Don't have a secure garage</li>
+      <li>Have extra vehicles like a boat, quad or RV</li>
+      <li>Do seasonal work and need storage for tools and equipment</li>
+      <li>Need to store excess (or seasonal) retail inventory</li>
+      <li>And more</li>
+    </ul>
+    <p>Self-storage provides exactly the amount of space you need, for as long as you need it, affordably. The best self-storage companies offer climate controlled units, drive-up convenience, high security and 24-hour access, so you can add or remove items with ease.</p>
+    <h3>{{ .Params.town }} Self-Storage</h3>
+    {{ if eq .Params.closeStyle "reserve" }}
+    <p>We provide all of the above and more. Always available at a moment's notice, RPI self-storage provides a safe, convenient way to manage your stuff, and to thoroughly un-complicate your life. Contact us for all your self-storage needs or <a href="/storage-rentals/">reserve a unit</a> today.</p>
+    {{ else }}
+    <p>We provide all of the above and more. Always available at a moment's notice, RPI self-storage provides a safe, convenient way to manage your stuff, and to thoroughly un-complicate your life. Contact us for all your self-storage needs by completing the online inquiry at <a href="/storage-rentals/">Storage Rentals</a>.</p>
+    {{ end }}
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap">
+    <h2>STORAGE TIPS &amp; TRICKS</h2>
+    {{ partial "blog-cards.html" . }}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>
+      {{ partial "direct-contact.html" . }}
+      {{ partial "reservation-form.html" . }}
+    </div>
+    <div>
+      <h2>RPI facilities</h2>
+      {{ range .Site.Data.facilities }}
+      <p><a href="{{ .url }}">{{ .name }}</a><br>{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
+      {{ end }}
+      {{ partial "town-links.html" . }}
+    </div>
+  </div>
+</section>
+{{ end }}

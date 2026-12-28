@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>Storage Guide</h1>
+    <p>STORAGE TIPS &amp; TRICKS. Make the most out of your storage experience.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {{ partial "blog-cards.html" . }}
+    <p>Ready to reserve your storage unit? Click the button to make payment: <a class="btn btn-blue" href="/storage-rentals/">Reserve Unit</a></p>
+  </div>
+</section>
+{{ partial "faq.html" (dict "key" "guide" "page" .) }}
+{{ end }}
