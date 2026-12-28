@@ -1,0 +1,9 @@
+{{ if not .IsHome }}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  {{ if eq .Type "posts" }}
+    / <a href="/blog/">Blog</a>
+  {{ end }}
+  / <span>{{ .Title }}</span>
+</nav>
+{{ end }}

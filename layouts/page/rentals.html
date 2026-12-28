@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>Storage Rentals</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <p>Are you interested in storing with us? For your convenience, we offer flexible month-to-month leases, online bill pay and seamless transactions that can be finalized through email from the convenience of your home or the touch of your fingertip. <strong>Please be advised, there are times our Storage facilities are at full capacity and filling out the form does not guarantee a storage unit</strong>. However, we ask that you please fill out the form in its entirety and a member of our management team will be in touch as soon as possible regarding availability. Thank You for considering RPI for all your storage needs.</p>
+      <p><em>All units require a one-time administration fee of $10.00 to gain 24 hour access into the gate. Locks can be purchased at the rental office for $12.72.</em></p>
+      {{ partial "direct-contact.html" . }}
+      {{ partial "reservation-form.html" . }}
+    </div>
+    <div>
+      <h2>Facilities</h2>
+      <p><strong><a href="/spring-mills-self-storage/">Spring Mills Storage</a></strong><br>
+      254 T. J. Jackson Drive<br>
+      Falling Waters, WV 25419<br>
+      Phone: (304) 274-5158<br>
+      <a href="mailto:contact@rpistoragewv.com">contact@rpistoragewv.com</a></p>
+
+      <p><strong><a href="/spring-mills-north-self-storage/">Spring Mills North</a></strong><br>
+      1058 T J Jackson Dr<br>
+      Falling Waters, WV 25419<br>
+      <strong>Phone:</strong> (304) 274-5158<br>
+      <a href="mailto:contact@rpistoragewv.com">contact@rpistoragewv.com</a></p>
+
+      <p><strong><a href="/stonecrest-self-storage/">Stonecrest Storage</a></strong><br>
+      236 Ceritos Trl.<br>
+      Martinsburg, WV 25404<br>
+      <strong>Phone:</strong> 304-274-5158<br>
+      <a href="mailto:contact@rpistoragewv.com">contact@rpistoragewv.com</a></p>
+
+      <p><strong><a href="/eagle-school-road-storage/">Eagle School Road Storage</a></strong><br>
+      41 Veronica Drive<br>
+      Martinsburg, WV 25404<br>
+      Phone: (304) 274-5158<br>
+      Email: <a href="mailto:contact@rpistoragewv.com">contact@rpistoragewv.com</a></p>
+
+      <p><strong><a href="/rv-boat-storage/">RV/Boat Storage</a></strong><br>
+      217 Lynnhaven Drive<br>
+      Martinsburg, WV 25404<br>
+      Phone: (304) 274-5158<br>
+      <a href="mailto:contact@rpistoragewv.com">contact@rpistoragewv.com</a></p>
+    </div>
+  </div>
+</section>
+{{ partial "faq.html" (dict "key" "rentals" "page" .) }}
+{{ end }}

@@ -1,0 +1,40 @@
+<form class="stack" data-mailto="contact@rpistoragewv.com" data-subject="Storage unit reservation request" action="mailto:contact@rpistoragewv.com" method="post" enctype="text/plain">
+  <h2>Reserve Storage Unit(s)</h2>
+  <label>Name *
+    <input type="text" name="name" data-label="Name" required autocomplete="name">
+  </label>
+  <label>Email *
+    <input type="email" name="email" data-label="Email" required autocomplete="email">
+  </label>
+  <label>Phone *
+    <input type="tel" name="phone" data-label="Phone" required autocomplete="tel">
+  </label>
+  <label>Select Facility *
+    <select name="facility" data-label="Facility" required>
+      <option value="Spring Mills Self-Storage">Spring Mills Self-Storage</option>
+      <option value="Spring Mills North Self-Storage">Spring Mills North Self-Storage</option>
+      <option value="Stonecrest Self-Storage">Stonecrest Self-Storage</option>
+      <option value="RV/Boat Storage">RV/Boat Storage</option>
+      <option value="Eagle School Road Storage">Eagle School Road Storage</option>
+    </select>
+  </label>
+  <label>Do you know which size unit(s)? *
+    <select name="knowsSize" data-label="Knows unit size" required>
+      <option value="Yes">Yes</option>
+      <option value="No (I need help selecting)">No (I need help selecting)</option>
+    </select>
+  </label>
+  <label>Storage Unit Size
+    <input type="text" name="unitSize" data-label="Storage Unit Size">
+  </label>
+  <label>Desired Move-in Date (eg. 4/12/18)
+    <input type="text" name="moveIn" data-label="Desired Move-in Date" placeholder="4/12/18">
+  </label>
+  <label>Additional Details
+    <textarea name="details" data-label="Additional Details"></textarea>
+  </label>
+  <label class="hp">Company
+    <input type="text" name="company" tabindex="-1" autocomplete="off">
+  </label>
+  <button class="btn btn-primary" type="submit">Submit</button>
+</form>

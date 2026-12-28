@@ -1,0 +1,56 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>Facility Features</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Convenient Locations</h3>
+        <p>We have multiple locations through Berkeley County, West Virginia, including facilities in Hedgesville and Falling Waters.</p>
+      </div>
+      <div class="feature">
+        <h3>Fully Secure Facilities</h3>
+        <p>Our facilities offers top of the line security features for your storage needs, including fences, gates, and 24-hour surveillance.</p>
+      </div>
+      <div class="feature">
+        <h3>Outside Storage</h3>
+        <p>Have a boat, camper or RV to store? We have RV/Boat Storage in Spring Mills/Martinsburg.</p>
+      </div>
+      <div class="feature">
+        <h3>Competitive Pricing</h3>
+        <p>Self-storage shouldn't break the bank. We offer competitive pricing for all our available storage units, both big and small.</p>
+      </div>
+      <div class="feature">
+        <h3>Electronic Access</h3>
+        <p>Enjoy 24/7/365 access to your storage unit(s) with electronic access.</p>
+      </div>
+      <div class="feature">
+        <h3>Fully Lighted</h3>
+        <p>All of our facilities are fully lighted for safety and security. Feel comfortable moving your possessions day or night.</p>
+      </div>
+      <div class="feature">
+        <h3>Fenced &amp; Gated</h3>
+        <p>Our facilities were built with security in mind and are fenced and gated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap split">
+    <div>{{ partial "picture.html" (dict "base" "storage-boxes" "alt" "Storage boxes" "loading" "lazy" "width" 883 "height" 1024) }}</div>
+    <div>{{ partial "picture.html" (dict "base" "moving-van" "alt" "Moving van" "loading" "lazy" "width" 1000 "height" 528) }}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p>Ready to reserve your storage unit? Click the button to make payment: <a class="btn btn-primary" href="/storage-rentals/">Reserve Units</a></p>
+    <h2>Facilities</h2>
+    {{ partial "facility-cards.html" . }}
+  </div>
+</section>
+{{ partial "faq.html" (dict "key" "features" "page" .) }}
+{{ end }}

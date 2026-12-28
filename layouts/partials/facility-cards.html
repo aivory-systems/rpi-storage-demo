@@ -1,0 +1,25 @@
+<div class="card-grid">
+  {{ range .Site.Data.facilities }}
+  {{ $min := 0.0 }}
+  {{ range $i, $u := .units }}
+    {{ $p := float $u.price }}
+    {{ if or (eq $i 0) (lt $p $min) }}{{ $min = $p }}{{ end }}
+  {{ end }}
+  <article class="card">
+    <a href="{{ .url }}">
+      {{ partial "picture.html" (dict "base" .image "alt" .imageAlt "loading" "lazy" "width" 800 "height" 500) }}
+    </a>
+    <div class="card-body">
+      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+      <p class="meta">{{ .street }}, {{ .city }}, {{ .region }} {{ .postal }}</p>
+      <p class="price-from">From ${{ printf "%.0f" $min }}/mo</p>
+      <ul class="unit-rows">
+        {{ range .units }}
+        <li><span>{{ .size }}</span><strong>${{ .price }}</strong></li>
+        {{ end }}
+      </ul>
+      <p><a class="text-link" href="{{ .url }}">View facility &amp; reserve</a></p>
+    </div>
+  </article>
+  {{ end }}
+</div>

@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <img src="/images/logo-sticky.png" width="168" height="48" alt="RPI Storage, Rental Properties, Inc.">
+    </a>
+    <input class="nav-toggle" type="checkbox" id="nav-toggle">
+    <label class="nav-toggle-label" for="nav-toggle">Menu</label>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#locations">Locations</a>
+      <a href="/#unit-sizes">Unit Sizes</a>
+      <a href="/rv-boat-storage/" {{ if eq .RelPermalink "/rv-boat-storage/" }}aria-current="page"{{ end }}>RV &amp; Boat</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/contact/" {{ if eq .RelPermalink "/contact/" }}aria-current="page"{{ end }}>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="{{ .Site.Params.phoneHref | safeURL }}">{{ .Site.Params.phone }}</a>
+      <a class="btn btn-primary" href="{{ .Site.Params.payBill }}">Pay Online</a>
+    </div>
+  </div>
+</header>

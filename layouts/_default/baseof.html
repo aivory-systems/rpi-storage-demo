@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-US">
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -10,6 +10,8 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  <script src="/js/site.js" defer></script>
+  {{ partial "jsonld.html" . }}
+  <script src="/js/forms.js" defer></script>
+  {{ block "scripts" . }}{{ end }}
 </body>
 </html>

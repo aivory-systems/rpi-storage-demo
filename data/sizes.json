@@ -1,0 +1,112 @@
+[
+  {
+    "id": "5x10",
+    "label": "5' x 10'",
+    "bucket": "small",
+    "sqft": "50",
+    "fromPrice": "43.00",
+    "image": "unit-5x10",
+    "imageAlt": "5x10 storage unit",
+    "note": "Smallest published indoor unit. Listed at Spring Mills Storage."
+  },
+  {
+    "id": "10x10",
+    "label": "10' x 10'",
+    "bucket": "medium",
+    "sqft": "100",
+    "fromPrice": "66.00",
+    "image": "unit-10x10",
+    "imageAlt": "10x10 storage unit",
+    "note": "Published at Spring Mills Storage, Spring Mills North, Stonecrest, and Eagle School Road Storage."
+  },
+  {
+    "id": "10x15",
+    "label": "10' x 15'",
+    "bucket": "medium",
+    "sqft": "150",
+    "fromPrice": "89.00",
+    "image": "unit-10x15",
+    "imageAlt": "10x15 storage unit",
+    "note": "Published at Spring Mills Storage, Spring Mills North, and Stonecrest Self-Storage."
+  },
+  {
+    "id": "10x20",
+    "label": "10' x 20'",
+    "bucket": "large",
+    "sqft": "200",
+    "fromPrice": "130.00",
+    "image": "unit-10x20",
+    "imageAlt": "10x20 storage unit",
+    "note": "Published at all four indoor storage facilities."
+  },
+  {
+    "id": "10x25",
+    "label": "10' x 25'",
+    "bucket": "large",
+    "sqft": "250",
+    "fromPrice": "136.00",
+    "image": "unit-10x25",
+    "imageAlt": "10x25 storage unit",
+    "note": "Published at Spring Mills Storage."
+  },
+  {
+    "id": "12x20",
+    "label": "12' x 20'",
+    "bucket": "large",
+    "sqft": "240",
+    "fromPrice": "136.00",
+    "image": "unit-12x20",
+    "imageAlt": "12x20 storage unit",
+    "note": "Published at Spring Mills North Self-Storage."
+  },
+  {
+    "id": "12x25",
+    "label": "12' x 25\"",
+    "bucket": "large",
+    "sqft": "300",
+    "fromPrice": "148.00",
+    "image": "unit-12x25",
+    "imageAlt": "12x25 storage unit",
+    "note": "Published at Spring Mills North Self-Storage. Spring Mills Storage gallery also shows a 12x25 unit with no listed price."
+  },
+  {
+    "id": "12x30",
+    "label": "12' x 30'",
+    "bucket": "large",
+    "sqft": "360",
+    "fromPrice": "178.00",
+    "image": "unit-12x30",
+    "imageAlt": "12x30 storage unit",
+    "note": "Published at Spring Mills Storage."
+  },
+  {
+    "id": "20x20",
+    "label": "20' x 20'",
+    "bucket": "large",
+    "sqft": "400",
+    "fromPrice": "250.00",
+    "image": "stonecrest",
+    "imageAlt": "Stonecrest Self Storage sign and drive-up units near Hedgesville, WV",
+    "note": "Published at Stonecrest Self-Storage."
+  },
+  {
+    "id": "20x30",
+    "label": "20' x 30'",
+    "bucket": "large",
+    "sqft": "600",
+    "fromPrice": "231.00",
+    "image": "unit-20x30",
+    "imageAlt": "20x30 storage unit",
+    "note": "Published at Spring Mills Storage."
+  },
+  {
+    "id": "rv",
+    "label": "RV / Boat / Outdoor",
+    "bucket": "rv",
+    "sqft": "400 to 720",
+    "fromPrice": "75.00",
+    "image": "rv-facility",
+    "imageAlt": "Outdoor RV and boat storage lot at RPI RV/Boat Storage",
+    "note": "Outdoor spaces at RV/Boat Storage: 10 x 40 $75.00, 11 x 40 $80.00, 12 x 40 $85.00, 12 x 60 $90.00."
+  }
+]

@@ -1,28 +1,17 @@
-# RPI Storage demo
+# Rental Properties, Inc. website
 
-A demonstration site for Rental Properties, Inc. storage lots in Berkeley County. It is not the live site at rpistoragewv.com.
+Hugo static site for Rental Properties, Inc. self-storage in Berkeley County, WV.
 
-Open units, the door maps, and reservation confirmations are examples. Rates follow the published size prices already on file. Nothing submitted here is held or sent.
-
-## Run
-
-```bash
-python3 scripts/build_inventory.py
-hugo server
-```
-
-Production build:
+## Build
 
 ```bash
 hugo --minify
 ```
 
-Output goes to `public/`.
+The generated site is written to `public/`.
 
-## Cloudflare Pages
+`baseURL` is set in `hugo.toml`. Relative URLs are enabled so the same build can be previewed on a Cloudflare Pages `*.pages.dev` host.
 
-- Build command: `hugo --minify`
-- Output directory: `public`
-- Environment: `HUGO_VERSION=0.170.1`
+## Redirects
 
-Do not attach this project to rpistoragewv.com. It is a preview on its own pages.dev address.
+`static/_redirects` sends `/reserve-units` and `/reserve-units/` to `/storage-rentals/`.
