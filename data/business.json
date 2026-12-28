@@ -1,0 +1,27 @@
+{
+  "name": "Rental Properties, Inc.",
+  "legalName": "Rental Properties, Inc.",
+  "phone": "(304) 274-5158",
+  "phoneE164": "+13042745158",
+  "email": "contact@rpistoragewv.com",
+  "street": "1176 T.J. Jackson Drive, Suite C",
+  "city": "Falling Waters",
+  "region": "WV",
+  "postal": "25419",
+  "country": "US",
+  "officeHours": "Monday to Friday 9:00 a.m. to 5:00 p.m.; Saturday and Sunday closed",
+  "access": "24/7/365 electronic access",
+  "payBill": "https://panhandlebuilders.managebuilding.com/Resident/portal/login",
+  "adminFee": "$10.00",
+  "lockPrice": "$12.72",
+  "areaServed": [
+    "Berkeley County, WV",
+    "Martinsburg, WV",
+    "Falling Waters, WV",
+    "Spring Mills, WV",
+    "Hedgesville, WV",
+    "Shepherdstown, WV",
+    "Inwood, WV",
+    "Harpers Ferry, WV"
+  ]
+}

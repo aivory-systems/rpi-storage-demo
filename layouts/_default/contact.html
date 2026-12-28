@@ -1,29 +1,32 @@
 {{ define "main" }}
-{{ $inv := site.Data.inventory }}
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">The office</p>
-    <h1>Contact</h1>
-    <p class="lede">Storage questions go to one office, even if the unit is at another lot.</p>
+    {{ partial "breadcrumbs.html" . }}
+    <h1>Contact Us</h1>
   </div>
 </section>
-<section class="band" style="padding-top: 0">
-  <div class="wrap contact-grid">
-    <article class="prose-card">
-      <h2>Main office</h2>
-      <p>{{ site.Params.officeStreet }}<br>{{ site.Params.officeCity }}</p>
-      <p>{{ site.Params.officeHours }}</p>
-      <p><a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phone }}</a><br><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
-      <p><a href="{{ site.Params.payRentURL }}">Pay rent</a> opens the live resident portal.</p>
-      <a class="btn" href="/reserve/">Reserve a unit</a>
-    </article>
+<section class="section">
+  <div class="wrap">
+    <iframe class="map-frame" title="Map of Rental Properties, Inc. storage locations" src="https://www.google.com/maps/d/embed?mid=1WabTX1-nF4xdlB6xSANNEydh1oQXot-v" loading="lazy"></iframe>
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap split">
     <div>
-      {{ range $inv.facilities }}
-        <article class="card" style="margin-bottom: 0.7rem">
-          <h3>{{ .full }}</h3>
-          <p class="meta">{{ .street }}<br>{{ .city }}</p>
-          <p><a href="/locations/{{ .id }}/">Lot map</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .street | urlquery }}%20{{ .city | urlquery }}">Directions</a></p>
-        </article>
+      {{ partial "direct-contact.html" . }}
+      {{ partial "contact-form.html" . }}
+      <p>Ready to reserve your storage unit? Click the button to make payment: <a href="/storage-rentals/">Reserve Units</a></p>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Main office</h2>
+        <p>1176 T.J. Jackson Drive, Suite C<br>Falling Waters, WV 25419</p>
+        <p>Monday to Friday: 9:00 a.m. to 5:00 p.m.<br>Saturday and Sunday: CLOSED.</p>
+        <p>Facility access: 24/7/365 electronic access</p>
+      </div>
+      <h2>Facilities</h2>
+      {{ range .Site.Data.facilities }}
+      <p><a href="{{ .url }}">{{ .name }}</a><br>{{ .street }}<br>{{ .city }}, {{ .region }} {{ .postal }}</p>
       {{ end }}
     </div>
   </div>

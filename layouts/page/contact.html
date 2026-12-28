@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>Contact Us</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <iframe class="map-frame" title="Map of Rental Properties, Inc. storage locations" src="https://www.google.com/maps/d/embed?mid=1WabTX1-nF4xdlB6xSANNEydh1oQXot-v" loading="lazy"></iframe>
+  </div>
+</section>
+<section class="section section-wash">
+  <div class="wrap split">
+    <div>
+      {{ partial "direct-contact.html" . }}
+      {{ partial "contact-form.html" . }}
+      <p>Ready to reserve your storage unit? Click the button to make payment: <a href="/storage-rentals/">Reserve Units</a></p>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Main office</h2>
+        <p>1176 T.J. Jackson Drive, Suite C<br>Falling Waters, WV 25419</p>
+        <p>Monday to Friday: 9:00 a.m. to 5:00 p.m.<br>Saturday and Sunday: CLOSED.</p>
+        <p>Facility access: 24/7/365 electronic access</p>
+      </div>
+      <h2>Facilities</h2>
+      {{ range .Site.Data.facilities }}
+      <p><a href="{{ .url }}">{{ .name }}</a><br>{{ .street }}<br>{{ .city }}, {{ .region }} {{ .postal }}</p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

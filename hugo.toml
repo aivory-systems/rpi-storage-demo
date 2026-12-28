@@ -1,22 +1,29 @@
-# Root-relative URLs, so the same build works on any host.
-# This demo is not the live rpistoragewv.com site.
-baseURL = "/"
-relativeURLs = false
-locale = "en-us"
-title = "RPI Storage"
+baseURL = "https://www.rpistoragewv.com/"
+languageCode = "en-us"
+title = "Rental Properties, Inc."
+relativeURLs = true
+canonifyURLs = false
 enableRobotsTXT = false
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
+timeout = "30s"
+
+[pagination]
+  pagerSize = 20
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
 
 [params]
-  brand = "RPI"
-  legalName = "Rental Properties, Inc."
-  description = "A demonstration of a storage site for Rental Properties, Inc. in Berkeley County, West Virginia."
-  payRentURL = "https://panhandlebuilders.managebuilding.com/Resident/portal/login"
+  description = "Self-storage in Berkeley County, WV from Rental Properties, Inc. Five facilities, month-to-month leases, and 24/7/365 electronic access."
   phone = "(304) 274-5158"
-  phoneTel = "+13042745158"
+  phoneHref = "tel:+13042745158"
   email = "contact@rpistoragewv.com"
-  officeStreet = "1176 T.J. Jackson Drive, Suite C"
-  officeCity = "Falling Waters, WV 25419"
-  officeHours = "Monday to Friday, 9:00 a.m. to 5:00 p.m. Closed Saturday and Sunday."
-  gateFee = 10
-  lockPrice = "12.72"
+  office = "1176 T.J. Jackson Drive, Suite C, Falling Waters, WV 25419"
+  payBill = "https://panhandlebuilders.managebuilding.com/Resident/portal/login"

@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="kicker">Self-Storage Blog</p>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">{{ .Date.Format "January 2, 2006" }} | Comments are off for this post</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <article class="prose">
+      {{ with .Params.image }}
+        {{ partial "picture.html" (dict "base" . "alt" $.Params.imageAlt "loading" "eager" "width" 1000 "height" 667) }}
+      {{ end }}
+      {{ $.Content }}
+      <p>Contact Rental Properties, Inc. at <a href="{{ $.Site.Params.phoneHref | safeURL }}">{{ $.Site.Params.phone }}</a> or <a href="mailto:{{ $.Site.Params.email }}">{{ $.Site.Params.email }}</a>. Reserve a unit on the <a href="/storage-rentals/">Storage Rentals</a> page.</p>
+    </article>
+    <aside>
+      <div class="panel">
+        <h2>More from the blog</h2>
+        <p><a href="/blog/">Blog</a></p>
+        <p><a href="/storage-guide/">Storage Guide</a></p>
+        <p><a href="/facility-features/">Facility Features</a></p>
+        <p><a href="/spring-mills-self-storage/">Spring Mills Storage</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+{{ end }}

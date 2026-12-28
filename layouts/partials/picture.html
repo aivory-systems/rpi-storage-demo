@@ -1,0 +1,9 @@
+{{ $base := .base }}
+{{ $alt := .alt }}
+{{ $loading := .loading | default "lazy" }}
+{{ $w := .width | default 1200 }}
+{{ $h := .height | default 800 }}
+<picture>
+  <source srcset="/images/{{ $base }}.webp" type="image/webp">
+  <img src="/images/{{ $base }}.jpg" alt="{{ $alt }}" width="{{ $w }}" height="{{ $h }}" loading="{{ $loading }}" decoding="async">
+</picture>
