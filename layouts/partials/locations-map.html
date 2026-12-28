@@ -1,0 +1,18 @@
+{{ $mapId := .mapId | default "locations-map" }}
+{{ $showFilters := true }}
+{{ if isset . "showFilters" }}{{ $showFilters = .showFilters }}{{ end }}
+<div class="locations-map-block">
+  {{ if $showFilters }}
+  <div class="map-toolbar">
+    <div class="map-filters" role="group" aria-label="Filter locations">
+      <button type="button" class="map-filter is-active" data-filter="all" aria-pressed="true">All (5)</button>
+      <button type="button" class="map-filter" data-filter="falling-waters" aria-pressed="false">Falling Waters</button>
+      <button type="button" class="map-filter" data-filter="martinsburg" aria-pressed="false">Martinsburg</button>
+      <button type="button" class="map-filter" data-filter="rv" aria-pressed="false">RV &amp; Boat</button>
+    </div>
+    <button type="button" class="btn btn-ghost map-reset" data-map-reset>Show all 5 locations</button>
+  </div>
+  {{ end }}
+  <div id="{{ $mapId }}" class="locations-map" role="region" aria-label="Map of RPI Storage facilities"></div>
+  <script type="application/json" class="facility-data">{{ .page.Site.Data.facilities | jsonify }}</script>
+</div>

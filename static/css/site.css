@@ -323,3 +323,71 @@ textarea { min-height: 8rem; resize: vertical; }
   body { font-size: 1rem; }
   .wrap { width: min(var(--max), calc(100% - 1.4rem)); }
 }
+
+.locations-map-block { margin: 0 0 1.6rem; }
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.map-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.map-filter {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--wash);
+  border: 0;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.map-filter.is-active { background: var(--blue); color: #fff; }
+.map-reset { border-radius: 6px; }
+.locations-map, .facility-map {
+  width: 100%;
+  background: var(--wash-2);
+}
+.locations-map { height: 460px; }
+.facility-map { height: 320px; margin: 1rem 0 0; }
+.leaflet-container { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+.leaflet-tile-pane {
+  filter: saturate(0.75) contrast(0.96) brightness(1.03);
+}
+.price-pin { background: transparent; border: 0; }
+.price-marker {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0.38rem 0.48rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.price-marker.is-active { background: var(--yellow); color: var(--ink); }
+.leaflet-popup-content-wrapper { border-radius: 6px; }
+.leaflet-popup-content { margin: 0; width: 240px !important; }
+.map-popup img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+.map-popup-body { padding: 0.75rem 0.8rem 0.9rem; }
+.map-popup h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.map-popup p { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.map-popup a { font-weight: 700; }
+.map-popup-links { display: flex; gap: 0.8rem; }
+.card.is-active { outline: 2px solid var(--blue); outline-offset: 2px; }
+.facility-map-panel { margin-top: 1.8rem; }
+.facility-map-panel .btn { border-radius: 6px; }
+
+@media (max-width: 900px) {
+  .locations-map { height: 380px; }
+  .facility-map { height: 280px; }
+}

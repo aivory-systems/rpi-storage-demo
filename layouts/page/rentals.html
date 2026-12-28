@@ -47,5 +47,12 @@
     </div>
   </div>
 </section>
+<section class="section section-wash" id="locations">
+  <div class="wrap">
+    <h2>Facility locations</h2>
+    {{ partial "locations-map.html" (dict "page" . "mapId" "rentals-map") }}
+    {{ partial "facility-cards.html" . }}
+  </div>
+</section>
 {{ partial "faq.html" (dict "key" "rentals" "page" .) }}
 {{ end }}

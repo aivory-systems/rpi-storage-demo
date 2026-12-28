@@ -1,6 +1,6 @@
 <div class="card-grid">
   {{ range .Site.Data.facilities }}
-  <article class="card">
+  <article class="card" id="card-{{ .id }}" data-id="{{ .id }}" data-area="{{ .area }}" data-rv="{{ .rvBoat }}">
     <a href="{{ .url }}">
       {{ partial "picture.html" (dict "base" .image "alt" .imageAlt "loading" "lazy" "width" 800 "height" 533) }}
     </a>

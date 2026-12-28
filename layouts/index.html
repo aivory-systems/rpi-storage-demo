@@ -17,12 +17,13 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="locations">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">RENTAL PROPERTIES, INC.</p>
       <h2>Storage facilities</h2>
     </div>
+    {{ partial "locations-map.html" (dict "page" . "mapId" "locations-map") }}
     {{ partial "facility-cards.html" . }}
   </div>
 </section>

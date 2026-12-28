@@ -12,5 +12,9 @@
   {{ partial "footer.html" . }}
   {{ partial "jsonld.html" . }}
   <script src="/js/forms.js" defer></script>
+  {{ if or .IsHome (eq .Layout "rentals") (eq .Layout "facility") }}
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/locations-map.js" defer></script>
+  {{ end }}
 </body>
 </html>

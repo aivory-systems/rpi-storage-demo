@@ -1,5 +1,12 @@
 {{ define "main" }}
 {{ $f := index .Site.Data.facilities .Params.facilityIndex }}
+{{ $min := 0.0 }}
+{{ range $i, $u := $f.units }}
+  {{ $p := float $u.price }}
+  {{ if or (eq $i 0) (lt $p $min) }}{{ $min = $p }}{{ end }}
+{{ end }}
+{{ $dest := printf "%s, %s, %s %s" $f.street $f.city $f.region $f.postal }}
+{{ $directions := printf "https://www.google.com/maps/dir/?api=1&destination=%s" ($dest | urlquery) }}
 <section class="page-hero">
   <div class="wrap">
     {{ partial "breadcrumbs.html" . }}
@@ -70,6 +77,17 @@
       {{ with .Params.priceNote }}<p>{{ . }}</p>{{ end }}
       <p><a class="btn btn-blue" href="/storage-rentals/">Storage Rentals</a> <a class="btn btn-yellow" href="{{ $.Site.Params.payBill }}">Pay Bill</a></p>
     </div>
+  </div>
+  <div class="wrap facility-map-panel">
+    <h2>Facility map</h2>
+    <div id="facility-map" class="facility-map"
+      data-lat="{{ $f.lat }}"
+      data-lng="{{ $f.lng }}"
+      data-name="{{ $f.name }}"
+      data-price="{{ printf "%.2f" $min }}"
+      role="region"
+      aria-label="Map of {{ $f.name }}"></div>
+    <p><a class="btn btn-ghost" href="{{ $directions | safeURL }}" rel="noopener">Directions</a></p>
   </div>
 </section>
 <section class="section">

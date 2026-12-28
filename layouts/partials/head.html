@@ -25,5 +25,8 @@
 <meta name="twitter:image" content="{{ printf "%s%s" (strings.TrimRight "/" .Site.BaseURL) $og }}">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{ if or .IsHome (eq .Layout "rentals") (eq .Layout "facility") }}
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+{{ end }}
 <link rel="stylesheet" href="/css/site.css">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
